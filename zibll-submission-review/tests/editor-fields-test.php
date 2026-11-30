@@ -69,6 +69,7 @@ function zibpay_post_mate_csf_fields() {
 function zibll_ffqttg_visibility_options() { return array('public'=>'公开','logged'=>'登录','vip1'=>'会员','reply'=>'回复','payshow'=>'付费'); }
 function zibll_ffqttg_get_settings() { return array('download_max_items'=>5); }
 function zibll_ffqttg_normalize_resources($rows,$settings=true) { return $rows; }
+if (!defined('ZSR_TEST_LEGACY_FFQTTG')) {
 function zibll_ffqttg_resource_source_token($id,$index,$resource) { return hash('sha256',serialize(array($id,$index,$resource))); }
 function zibll_ffqttg_resolve_category_rule($categories) { return $GLOBALS['ef_category_rule'] ?? null; }
 function zibll_ffqttg_apply_category_rule($resources,$categories,$id) {
@@ -86,6 +87,7 @@ function zibll_ffqttg_apply_category_rule($resources,$categories,$id) {
     }
     return $resources;
 }
+}
 class WR_Waifu {
     public static function get_all_waifus($args) { return array((object)array('id'=>9,'name'=>'Character')); }
     public static function get_waifu($id) { return (int)$id===9 ? (object)array('id'=>9,'status'=>1) : null; }
@@ -93,6 +95,9 @@ class WR_Waifu {
 
 $ef_post=(object) array('ID'=>101,'post_type'=>'post','post_status'=>'publish','post_title'=>'Original','post_content'=>'<!-- wp:paragraph --><p>Original</p><!-- /wp:paragraph -->','post_excerpt'=>'Excerpt','post_author'=>1,'post_date'=>'2026-11-30 10:00:00','post_name'=>'original','post_password'=>'private-password','comment_status'=>'closed','ping_status'=>'closed');
 $ef_meta=array('posts_zibpay'=>array('pay_type'=>'2','pay_modo'=>'points','points_price'=>0,'pay_details'=>'<b>keep</b>','unknown_old'=>'preserve','pay_download'=>array(array('link'=>'https://example.test/file','copy_val'=>'1234','legacy'=>'preserve'))),'zib_other_data'=>array('subtitle'=>'Old subtitle','no_article-navs'=>false,'private_counter'=>37),'_zibll_auth_name'=>'Keep auth','_private'=>'never expose');
+if (defined('ZSR_TEST_LEGACY_FFQTTG')) {
+    $ef_meta[ZIBLL_FFQTTG_META_KEY]=array(array('url'=>'https://example.test/existing','extract_code'=>'1234','unzip_code'=>'','visibility'=>'logged'));
+}
 $ef_terms=array('category'=>array(7),'post_tag'=>array());
 $ef_schema_mutated=false;
 function ef_assert($condition,$message) { if (!$condition) { fwrite(STDERR,"FAIL: $message\n"); exit(1); } }
@@ -102,6 +107,10 @@ $before=$ef_meta;
 $_GET['post']='101';
 $schema=zsr_editor_schema($ef_post);
 $values=zsr_editor_values($ef_post);
+if (defined('ZSR_TEST_LEGACY_FFQTTG')) {
+    ef_assert(!function_exists('zibll_ffqttg_resource_source_token') && !function_exists('zibll_ffqttg_apply_category_rule'),'legacy package exposes neither source tokens nor category rules');
+    ef_assert($values['ffqttg']['resources']===$ef_meta[ZIBLL_FFQTTG_META_KEY],'existing legacy resources can be read without adding a token');
+}
 ef_assert(!$GLOBALS['ef_schema_mutated'] && $_GET['post']==='101','schema reads are side effect free');
 ef_assert(in_array('plugin_pay_note',array_column($schema[3]['fields'],'id'),true),'payment extensions registered on section filter are editable');
 $giraffe_schema=array_column(array_column($schema,null,'id')['giraffe']['fields'],null,'id');
@@ -150,6 +159,26 @@ $ef_meta[ZIBLL_FFQTTG_META_KEY]=array(array('url'=>'https://example.test/paid','
 ef_assert(is_wp_error(zsr_validate_editor_patch($ef_post,array('pay'=>array('pay_type'=>'no')))),'payment cannot be disabled while existing paid resources remain');
 $clear_resources=zsr_validate_editor_patch($ef_post,array('pay'=>array('pay_type'=>'no'),'ffqttg'=>array('resources'=>array())));
 ef_assert(!is_wp_error($clear_resources),'paid mode can be disabled together with clearing paid resources');
+if (defined('ZSR_TEST_LEGACY_FFQTTG')) {
+    $original_resources=$ef_meta[ZIBLL_FFQTTG_META_KEY];
+    $title_patch=zsr_validate_editor_patch($ef_post,array('core'=>array('post_title'=>'Legacy article title')));
+    ef_assert(!is_wp_error($title_patch) && zsr_editor_core_patch($ef_post,$title_patch)===array('ID'=>101,'post_title'=>'Legacy article title'),'normal title editing works with existing legacy resources');
+    ef_assert($ef_meta[ZIBLL_FFQTTG_META_KEY]===$original_resources,'reading and title validation do not change legacy resources');
+    $resources=zsr_editor_values($ef_post)['ffqttg']['resources'];
+    $resources[0]['extract_code']='changed';
+    $resource_patch=zsr_validate_editor_patch($ef_post,array('ffqttg'=>array('resources'=>$resources)));
+    ef_assert(!is_wp_error($resource_patch) && zsr_apply_editor_metadata(101,$resource_patch)===true,'legacy resource edits validate and save without category helper');
+    ef_assert($ef_meta[ZIBLL_FFQTTG_META_KEY][0]['extract_code']==='changed' && !isset($ef_meta[ZIBLL_FFQTTG_META_KEY][0]['source_token']),'legacy resource save preserves requested value without persisting a token');
+    $historical=array(array('url'=>$resources[0]['url'],'extract_code'=>'old','unzip_code'=>'','visibility'=>'payshow','source_token'=>'expired'));
+    $restored_resources=zsr_editor_restore_resources($ef_post,$historical,array(7));
+    ef_assert(!is_wp_error($restored_resources) && $restored_resources[0]['extract_code']==='old' && !isset($restored_resources[0]['source_token']),'legacy revision restores existing resource without source helper');
+    $historical[0]['url']='https://example.test/restored';
+    $restored_resources=zsr_editor_restore_resources($ef_post,$historical,array(7));
+    ef_assert(!is_wp_error($restored_resources) && $restored_resources[0]['url']==='https://example.test/restored' && !isset($restored_resources[0]['source_token']),'legacy revision restores a new resource without category helper');
+    $ef_meta['posts_zibpay']['pay_type']='no';
+    ef_assert(is_wp_error(zsr_validate_editor_patch($ef_post,array('ffqttg'=>array('resources'=>$resources)))),'legacy paid resource edits still require payment mode');
+    $ef_meta['posts_zibpay']['pay_type']='2';
+} else {
 $resources=zsr_editor_values($ef_post)['ffqttg']['resources'];
 $resources[0]['source_token']='invalid-token';
 ef_assert(is_wp_error(zsr_validate_editor_patch($ef_post,array('ffqttg'=>array('resources'=>$resources)))),'forged source token is rejected');
@@ -172,6 +201,7 @@ $ef_meta[ZIBLL_FFQTTG_META_KEY][0]['visibility']='payshow';
 $current_resources[0]['visibility']='public';
 ef_assert(is_wp_error(zsr_editor_restore_resources($ef_post,$current_resources,array(7))),'restoring resource cannot overwrite currently protected source permission');
 $ef_category_rule=null;
+}
 ef_assert(!is_wp_error(zsr_validate_editor_patch($ef_post,array('waifu'=>array('_wr_waifu_id'=>9)))),'existing character association can be selected');
 ef_assert(is_wp_error(zsr_validate_editor_patch($ef_post,array('waifu'=>array('_wr_waifu_id'=>999)))),'invalid character association is rejected');
 ef_assert(zsr_apply_editor_metadata(101,array('giraffe'=>array('_page_watermark_enabled'=>'1')) )===true && $ef_meta['_page_watermark_enabled']==='on','watermark switch uses native plugin storage');

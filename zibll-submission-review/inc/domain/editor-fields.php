@@ -301,7 +301,7 @@ function zsr_editor_values($post)
             $resources=get_post_meta($post->ID,ZIBLL_FFQTTG_META_KEY,true);
             $resources=is_array($resources)?$resources:array();
             foreach ($resources as $index=>&$resource) {
-                if (is_array($resource)) { $resource['source_token']=zibll_ffqttg_resource_source_token($post->ID,$index,$resource); }
+                if (is_array($resource) && function_exists('zibll_ffqttg_resource_source_token')) { $resource['source_token']=zibll_ffqttg_resource_source_token($post->ID,$index,$resource); }
             }
             unset($resource);
             $values['resources']=$resources;
@@ -462,7 +462,7 @@ function zsr_validate_editor_patch($post, $patch)
             }
             unset($resource);
         }
-        $resources=zibll_ffqttg_apply_category_rule($resources,$categories,$post->ID);
+        if(function_exists('zibll_ffqttg_apply_category_rule')){$resources=zibll_ffqttg_apply_category_rule($resources,$categories,$post->ID);}
         if(is_wp_error($resources)){return $resources;}
         $result['ffqttg']['resources']=$resources;
     }
@@ -499,7 +499,7 @@ function zsr_editor_restore_resources($post, $resources, $categories)
         $source=null;
         foreach($current as $index=>$candidate) {
             if(!isset($used[$index]) && is_array($candidate) && !empty($candidate['url']) && $candidate['url']===($resource['url'] ?? null)) {
-                $resource['source_token']=zibll_ffqttg_resource_source_token($post->ID,$index,$candidate);
+                if(function_exists('zibll_ffqttg_resource_source_token')){$resource['source_token']=zibll_ffqttg_resource_source_token($post->ID,$index,$candidate);}
                 $source=$candidate;
                 $used[$index]=true;
                 break;
@@ -509,7 +509,7 @@ function zsr_editor_restore_resources($post, $resources, $categories)
     }
     unset($resource);
     $resources=zibll_ffqttg_normalize_resources($resources);
-    return is_wp_error($resources)?$resources:zibll_ffqttg_apply_category_rule($resources,$categories,$post->ID);
+    return is_wp_error($resources) || !function_exists('zibll_ffqttg_apply_category_rule') ? $resources : zibll_ffqttg_apply_category_rule($resources,$categories,$post->ID);
 }
 
 function zsr_editor_same_value($a, $b)
