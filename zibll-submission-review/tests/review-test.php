@@ -54,7 +54,7 @@ review_assert($disabled['ok'], 'state machine remains domain-only');
 $options[ZSR_OPTION] = array('zsr_enable' => false, 'zsr_enable_review' => true);
 review_assert(zsr_can_review(12) === false, 'global review switch');
 $options[ZSR_OPTION] = array('zsr_enable' => true, 'zsr_enable_review' => true, 'zsr_allow_self_review' => false, 'zsr_cap_review_others' => array());
-review_assert(zsr_review_queue_query_args(12) === false, 'self-review-disabled empty queue');
+review_assert(is_array(zsr_review_queue_query_args(12)), 'review group can see the queue even when self approval is disabled');
 
 zsr_save_options(array('zsr_cap_review' => array('editor'), 'zsr_cap_review_others' => array('editor')));
 review_assert(zsr_can_review(13) === true && zsr_can_review_others(13) === true, 'selected WordPress role opens the real review entry despite native theme denial');
@@ -62,11 +62,11 @@ review_assert(zsr_can_review(12) === false && zsr_can_review(777) === false, 're
 $queue = zsr_review_queue_query_args(13);
 review_assert(is_array($queue) && !isset($queue['author']) && !isset($queue['meta_query']), 'selected reviewer can query every pending post without plugin metadata');
 zsr_save_options(array('zsr_cap_review' => array('editor'), 'zsr_cap_review_others' => array('editor'), 'zsr_review_self_only' => true));
-review_assert(zsr_can_review(13) === true && zsr_can_review_others(13) === false, 'self-only setting overrides a selected other-review role');
+review_assert(zsr_can_review(13) === true && zsr_can_review_others(13) === true, 'review group grants global article management');
 $queue = zsr_review_queue_query_args(13);
-review_assert(is_array($queue) && $queue['author'] === 13, 'self-only review queue remains scoped to the selected user');
+review_assert(is_array($queue) && !isset($queue['author']), 'legacy self-only setting does not hide other authors');
 $meta[101]['zsr_state'] = 'pending';
-review_assert(zsr_get_review_post(101, 13) === false && zsr_get_review_post(101, 99)->ID === 101, 'self-only detail entry denies other authors and allows own submissions');
+review_assert(zsr_get_review_post(101, 13)->ID === 101 && zsr_get_review_post(101, 99)->ID === 101, 'authorized reviewers can inspect own and other articles');
 zsr_save_options(array('zsr_cap_review' => array('editor'), 'zsr_cap_review_others' => array('editor')));
 $meta[101]['zsr_state'] = '';
 review_assert(zsr_get_review_post(101, 13)->ID === 101, 'native pending post without plugin metadata is reviewable');

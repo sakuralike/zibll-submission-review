@@ -10,6 +10,7 @@ function zsr_review_notification_content($post, $transition, $include_content)
         'approve' => __('您发布的稿件已通过审核：[%s]', 'zib-sub-review'),
         'reject' => __('您发布的稿件已被驳回：[%s]', 'zib-sub-review'),
         'return' => __('您发布的稿件被退回修改：[%s]', 'zib-sub-review'),
+        'unpublish' => __('您的文章已下架并转为待审核：[%s]', 'zib-sub-review'),
     );
     $template = $titles[$transition['method']];
     if ($transition['method'] === 'approve' && $transition['to_status'] === 'pending') {
@@ -34,11 +35,11 @@ function zsr_review_notification_content($post, $transition, $include_content)
         }
         $content .= '<p>' . esc_html__('内容摘要：', 'zib-sub-review') . '</p><div>' . esc_html($excerpt) . '</div>';
     }
-    $url = $transition['to_status'] === 'publish' ? get_permalink($post->ID) : zsr_page_url();
-    if ($url && in_array($transition['to_status'], array('draft', 'pending'), true)) {
-        $url = add_query_arg(array('view' => 'edit', 'post_id' => (int) $post->ID), $url);
-    } elseif ($url && $transition['to_status'] !== 'publish') {
-        $url = add_query_arg('view', 'my', $url);
+    $url = $transition['to_status'] === 'publish' ? get_permalink($post->ID) : '';
+    if (!$url && function_exists('zsr_can_review') && zsr_can_review((int) $post->post_author)) {
+        $url = add_query_arg(array('view' => 'edit', 'post_id' => (int) $post->ID), zsr_page_url());
+    } elseif (!$url && function_exists('zib_get_user_home_url')) {
+        $url = zib_get_user_home_url((int) $post->post_author, array('tab' => 'post', 'post_status' => $transition['to_status']));
     }
     if ($url) {
         $content .= '<p><a href="' . esc_url($url) . '">' . esc_html__('查看稿件', 'zib-sub-review') . '</a></p>';
@@ -86,7 +87,7 @@ function zsr_send_review_email($author, $notification)
 function zsr_notify_review_author($post, $transition, $reviewer_id)
 {
     $options = zsr_normalize_options(zsr_get_options());
-    if (empty($transition['ok']) || !in_array($transition['method'], array('approve', 'reject', 'return'), true)
+    if (empty($transition['ok']) || !in_array($transition['method'], array('approve', 'reject', 'return', 'unpublish'), true)
         || !$options['zsr_notify_author'] || !$options['zsr_notify_channel']
         || ($transition['method'] === 'return' && !$options['zsr_notify_on_return'])) {
         return array();

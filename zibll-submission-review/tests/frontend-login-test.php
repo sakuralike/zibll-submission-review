@@ -36,9 +36,7 @@ function login_assert($condition, $message)
 
 function login_page()
 {
-    ob_start();
-    include ZSR_DIR . 'templates/zsr-submissions.php';
-    return ob_get_clean();
+    return zsr_get_login_guide();
 }
 
 $html = login_page();

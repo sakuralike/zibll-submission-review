@@ -221,10 +221,8 @@ function zsr_normalize_options($input)
         $options['zsr_cap_review_others'],
         $defaults['zsr_cap_review_others']
     );
-    if ($options['zsr_review_self_only']) {
-        $options['zsr_cap_review_others'] = array();
-        $options['zsr_allow_self_review'] = true;
-    }
+    $options['zsr_cap_review_others'] = $options['zsr_cap_review'];
+    $options['zsr_review_self_only'] = false;
 
     $actions = is_array($options['zsr_actions']) ? $options['zsr_actions'] : array();
     $options['zsr_actions'] = array_values(array_unique(array_intersect(

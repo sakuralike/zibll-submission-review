@@ -40,8 +40,12 @@ require_once ZSR_DIR . 'inc/domain/notification-service.php';
 require_once ZSR_DIR . 'inc/frontend/review-query.php';
 require_once ZSR_DIR . 'inc/frontend/nav-button.php';
 require_once ZSR_DIR . 'inc/frontend/review-details.php';
+require_once ZSR_DIR . 'inc/domain/editor-fields.php';
+require_once ZSR_DIR . 'inc/domain/post-manager.php';
 require_once ZSR_DIR . 'inc/frontend/history-query.php';
 require_once ZSR_DIR . 'inc/ajax/review.php';
+require_once ZSR_DIR . 'inc/ajax/manager.php';
+require_once ZSR_DIR . 'inc/frontend/preview.php';
 require_once ZSR_DIR . 'inc/core/bootstrap.php';
 
 register_activation_hook(ZSR_FILE, 'zsr_activate');

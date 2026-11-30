@@ -37,17 +37,18 @@ if (function_exists('get_header')) {
         <div class="content-layout">
                 <nav class="index-tab zsr-nav" aria-label="<?php esc_attr_e('内容审核', 'zib-sub-review'); ?>">
                     <a class="<?php echo in_array($view, array('review', 'detail'), true) ? 'active' : ''; ?>" href="<?php echo esc_url(add_query_arg('view', 'review', zsr_page_url())); ?>"><?php esc_html_e('审核台', 'zib-sub-review'); ?></a>
+                    <a class="<?php echo in_array($view, array('articles', 'edit'), true) ? 'active' : ''; ?>" href="<?php echo esc_url(add_query_arg('view', 'articles', zsr_page_url())); ?>"><?php esc_html_e('全部文章', 'zib-sub-review'); ?></a>
                     <a class="<?php echo $view === 'history' ? 'active' : ''; ?>" href="<?php echo esc_url(add_query_arg('view', 'history', zsr_page_url())); ?>"><?php esc_html_e('审核记录', 'zib-sub-review'); ?></a>
                 </nav>
                 <?php
-                if ($view === 'review') {
-                    require ZSR_DIR . 'templates/parts/view-review.php';
-                } elseif ($view === 'detail') {
-                    require ZSR_DIR . 'templates/parts/view-review-detail.php';
+                if ($view === 'review' || $view === 'articles') {
+                    require ZSR_DIR . 'templates/parts/view-manager-list.php';
+                } elseif ($view === 'detail' || $view === 'edit') {
+                    require ZSR_DIR . 'templates/parts/view-editor.php';
                 } elseif ($view === 'history') {
                     require ZSR_DIR . 'templates/parts/view-history.php';
                 } else {
-                    require ZSR_DIR . 'templates/parts/view-review.php';
+                    require ZSR_DIR . 'templates/parts/view-manager-list.php';
                 }
                 ?>
         </div>

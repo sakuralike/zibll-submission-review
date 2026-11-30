@@ -179,7 +179,8 @@ zsr_test_assert($normalized['zsr_page_slug'] === 'my-post', 'slug normalization'
 zsr_test_assert($normalized['zsr_actions'] === array('reject'), 'action whitelist and dedupe');
 zsr_test_assert($normalized['zsr_cap_submit'] === array('proofreader', 'editor'), 'registered WordPress role whitelist');
 zsr_test_assert($normalized['zsr_cap_review'] === array('administrator'), 'legacy theme moderator is not granted review access');
-zsr_test_assert($normalized['zsr_cap_review_others'] === array(), 'self only clears others capability');
+zsr_test_assert($normalized['zsr_cap_review_others'] === $normalized['zsr_cap_review'], 'legacy others permission follows the selected review roles');
+zsr_test_assert($normalized['zsr_review_self_only'] === false, 'legacy self-only setting cannot restrict article management');
 zsr_test_assert($normalized['zsr_reason_maxlength'] === 2000, 'reason length bound');
 zsr_test_assert($normalized['zsr_notify_channel'] === array('email'), 'notification channel whitelist');
 zsr_test_assert($normalized['zsr_widget_visitor_action'] === 'hidden', 'widget action fallback hides guest output');

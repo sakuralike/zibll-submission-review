@@ -38,8 +38,10 @@ function zsr_frontend_assert($condition, $message)
 }
 
 zsr_frontend_assert(zsr_normalize_view('review') === 'review', 'known review view');
-zsr_frontend_assert(zsr_normalize_view('review') === 'review', 'review view');
-zsr_frontend_assert(zsr_normalize_view('submit') === 'review' && zsr_normalize_view('edit') === 'review', 'removed submission views fall back to the review queue');
+zsr_frontend_assert(zsr_normalize_view('articles') === 'articles' && zsr_normalize_view('edit') === 'edit', 'article management and existing article editing are available');
+foreach (array('submit', 'new', 'my') as $view) {
+    zsr_frontend_assert(zsr_normalize_view($view) === 'review', 'removed submission view falls back to review: ' . $view);
+}
 zsr_frontend_assert(zsr_normalize_view('../../wp-config') === 'review', 'unknown view fallback');
 zsr_frontend_assert(zsr_normalize_view('') === 'review', 'empty view fallback');
 zsr_frontend_assert(zsr_normalize_view(array('review')) === 'review', 'array query view is rejected without warnings');

@@ -43,8 +43,6 @@ function zsr_register_admin_options()
             'title'  => __('权限设置', 'zib-sub-review'),
             'fields' => array(
                 array('id' => 'zsr_cap_review', 'type' => 'checkbox', 'title' => __('前台审核用户组', 'zib-sub-review'), 'options' => zsr_wordpress_role_choices(), 'default' => array('administrator')),
-                array('id' => 'zsr_cap_review_others', 'type' => 'checkbox', 'title' => __('审核他人稿件用户组', 'zib-sub-review'), 'options' => zsr_wordpress_role_choices(), 'default' => array('administrator')),
-                array('id' => 'zsr_review_self_only', 'type' => 'switcher', 'title' => __('仅审核本人稿件', 'zib-sub-review'), 'default' => false),
             ),
         ));
 

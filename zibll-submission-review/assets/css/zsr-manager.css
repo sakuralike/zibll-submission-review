@@ -1,0 +1,35 @@
+.zsr-submissions .zsr-status-tabs,.zsr-submissions .zsr-bulk-tools,.zsr-submissions .zsr-editor-actions,.zsr-submissions .zsr-editor-toolbar,.zsr-submissions .zsr-field-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.zsr-submissions .zsr-filters,.zsr-submissions .zsr-bulk-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end;gap:12px;margin:20px 0}
+.zsr-submissions .zsr-filters label,.zsr-submissions .zsr-bulk-fields label,.zsr-submissions .zsr-edit-field>label{display:block;font-weight:500;color:var(--muted-color)}
+.zsr-submissions .zsr-filters .form-control,.zsr-submissions .zsr-bulk-fields .form-control{margin-top:6px;min-width:0;width:100%}
+.zsr-submissions .zsr-bulk-tools .form-control{width:auto;max-width:100%}
+.zsr-submissions .zsr-bulk-fields[hidden]{display:none}
+.zsr-submissions .zsr-manager-feedback,#zsr-editor-feedback{min-height:28px;overflow-wrap:anywhere;margin:12px 0}
+.zsr-submissions .zsr-article-row{display:flex;align-items:center;gap:14px;padding:16px 8px;border-bottom:1px solid var(--main-border-color)}
+.zsr-submissions .zsr-article-copy{flex:1;min-width:0}
+.zsr-submissions .zsr-article-check{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0}
+.zsr-submissions input[type=checkbox]{width:18px;height:18px}
+.zsr-submissions .zsr-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.zsr-submissions .zsr-edit-field{min-width:0}
+.zsr-submissions .zsr-edit-field:has(textarea),.zsr-submissions .zsr-edit-field:has(.zsr-edit-repeater){grid-column:1/-1}
+.zsr-submissions .zsr-edit-field>.form-control{width:100%;margin-top:7px}
+.zsr-submissions .zsr-edit-field select[multiple]{min-height:110px}
+.zsr-submissions .zsr-edit-field .zsr-field-tools{margin-top:8px;margin-bottom:0}
+.zsr-submissions .zsr-field-tools input{flex:1;min-width:140px}
+.zsr-submissions .zsr-editor-actions .but,.zsr-submissions .zsr-bulk-tools .but,.zsr-submissions .zsr-field-tools .but{min-height:40px}
+.zsr-submissions .zsr-editor-actions{margin-top:16px}
+.zsr-submissions #zsr-editor-form>.zsr-editor-actions{position:sticky;bottom:12px;z-index:10;padding:12px;background:var(--main-bg-color);border:1px solid var(--main-border-color);border-radius:12px;box-shadow:0 4px 18px var(--main-shadow)}
+.zsr-submissions .zsr-editor-toolbar h2{flex:1;margin:0}
+.zsr-submissions #zsr-editor-form .wp-editor-container{border-color:var(--main-border-color)}
+.zsr-submissions #zsr_article_content{width:100%;min-height:340px;resize:vertical}
+.zsr-submissions .zsr-editor-media-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.zsr-submissions .zsr-editor-media-actions input[type=file]{max-width:240px;font-size:12px}
+.zsr-submissions .zsr-revision-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--main-border-color)}
+.zsr-submissions .zsr-media-dialog{width:min(880px,90vw);max-height:85vh;border:1px solid var(--main-border-color);border-radius:14px;background:var(--main-bg-color);color:var(--main-color);padding:20px}
+.zsr-submissions .zsr-media-dialog::backdrop{background:rgba(0,0,0,.45)}
+.zsr-submissions #zsr-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin:16px 0}
+.zsr-submissions .zsr-media-item{border:1px solid var(--main-border-color);border-radius:8px;padding:8px;background:var(--muted-bg-2-color);color:var(--main-color);text-align:left;overflow-wrap:anywhere}
+.zsr-submissions .zsr-media-item img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.zsr-submissions .zsr-media-item span{display:block;margin-top:8px}
+.zsr-submissions :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--focus-color);outline-offset:3px}
+@media(max-width:767px){.zsr-submissions .zsr-editor-grid{grid-template-columns:minmax(0,1fr)}.zsr-submissions .zsr-article-row{flex-wrap:wrap;gap:10px}.zsr-submissions .zsr-article-copy{flex-basis:calc(100% - 60px)}.zsr-submissions .zsr-bulk-tools>*{flex:1 1 140px}.zsr-submissions .zsr-editor-actions .but{min-height:44px}.zsr-submissions #zsr-editor-form>.zsr-editor-actions{bottom:8px}.zsr-submissions .zsr-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.zsr-submissions .zsr-revision-row{align-items:flex-start;flex-wrap:wrap}.zsr-submissions .zsr-article-row>.badge{margin-left:54px}}

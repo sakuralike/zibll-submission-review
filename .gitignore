@@ -6,3 +6,4 @@ key/
 *.log
 test-results/
 coverage/
+.local-testing/

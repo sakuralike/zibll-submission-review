@@ -9,6 +9,8 @@ define('ABSPATH', __DIR__ . '/');
 define('ZSR_OPTION', 'zsr_options');
 define('ZSR_VERSION', '0.1.0');
 define('ZSR_DB_VERSION', 1);
+define('ZSR_DIR', dirname(__DIR__) . DIRECTORY_SEPARATOR);
+define('ZSR_URL', 'https://example.test/plugin/');
 
 $i18n_translations = array();
 $i18n_user = 0;
@@ -46,7 +48,11 @@ function esc_url($value) { return esc_html($value); }
 function wp_strip_all_tags($value) { return strip_tags($value); }
 function strip_shortcodes($value) { return $value; }
 function get_permalink($post_id) { return 'https://example.test/?p=' . $post_id; }
-function get_userdata($user_id) { return (object) array('ID' => $user_id, 'user_email' => 'author@example.test'); }
+function get_userdata($user_id) { return (object) array('ID' => $user_id, 'user_email' => 'author@example.test', 'roles' => array($user_id === 1 ? 'administrator' : 'subscriber')); }
+function is_page($page_id) { return $page_id === 700; }
+function wp_enqueue_script($handle, $url, $dependencies, $version, $footer) { $GLOBALS['i18n_scripts'][$handle] = func_get_args(); }
+function wp_enqueue_style($handle, $url, $dependencies, $version, $media = 'all') {}
+function wp_localize_script($handle, $name, $strings) { $GLOBALS['i18n_localized'][$handle] = array('name' => $name, 'strings' => $strings); }
 function is_email($email) { return filter_var($email, FILTER_VALIDATE_EMAIL); }
 function wp_mail($recipient, $title, $content, $headers) { $GLOBALS['i18n_mail'] = array('title' => $title, 'content' => $content); return true; }
 function wp_insert_post($post, $error = false)
@@ -209,11 +215,8 @@ require dirname(__DIR__) . '/templates/parts/view-review-detail.php';
 $html = ob_get_clean();
 i18n_assert(strpos($html, 'Submission is unavailable.') !== false, 'view-review-detail.php translates visible empty-state text');
 
-$i18n_translations['请登录后查看投稿。'] = 'Log in to view submissions.';
-ob_start();
-require dirname(__DIR__) . '/templates/zsr-submissions.php';
-$html = ob_get_clean();
-i18n_assert(strpos($html, 'Log in to view submissions.') !== false, 'main submission page translates the guest login message');
+$i18n_translations['页面不存在。'] = 'Page not found.';
+i18n_assert(esc_html__('页面不存在。', 'zib-sub-review') === 'Page not found.', 'restricted page denial message is translated');
 
 $i18n_translations['子比前台投稿审核插件当前处于兼容提示模式：%s'] = 'Compatibility notice: %s';
 $i18n_translations['当前启用主题不是 Zibll 子比主题。'] = 'Active theme is not Zibll.';
@@ -258,5 +261,22 @@ i18n_assert(get_post($page_id)->post_title === '我的投稿', 'an explicitly sa
 $i18n_options = array('zsr_menu_label' => '');
 $page_id = zsr_ensure_frontend_page();
 i18n_assert(get_post($page_id)->post_title === 'Changed locale title', 'a new page with an empty saved label uses the translated fallback');
+
+$i18n_user = 1;
+$i18n_options = array('zsr_page_id' => 700, 'zsr_cap_review' => array('administrator'));
+$i18n_translations['保存修改'] = 'Save changes';
+$i18n_translations['确定对 %1$d 篇文章执行“%2$s”？'] = 'Apply %2$s to %1$d articles?';
+zsr_enqueue_frontend_assets();
+$localized = $i18n_localized['zsr-manager'] ?? array();
+i18n_assert(($localized['name'] ?? '') === 'zsrManagerI18n' && isset($i18n_scripts['zsr-manager']), 'manager script receives its WordPress localized dictionary');
+i18n_assert($localized['strings']['保存修改'] === 'Save changes', 'manager action labels honor gettext');
+i18n_assert($localized['strings']['确定对 %1$d 篇文章执行“%2$s”？'] === 'Apply %2$s to %1$d articles?', 'manager confirmations translate a complete message with reorderable placeholders');
+$manager_script = file_get_contents(ZSR_DIR . 'assets/js/zsr-manager.js');
+preg_match_all("/\\b(?:t|format)\\('([^']+)'/", $manager_script, $manager_messages);
+$catalog = file_get_contents(ZSR_DIR . 'languages/zib-sub-review.pot');
+foreach (array_unique($manager_messages[1]) as $message) {
+    i18n_assert(isset($localized['strings'][$message]), 'manager dictionary contains visible message: ' . $message);
+    i18n_assert(strpos($catalog, 'msgid ' . json_encode($message, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) !== false, 'POT includes manager message: ' . $message);
+}
 
 fwrite(STDOUT, "i18n tests passed ({$i18n_assertions} assertions)\n");

@@ -555,7 +555,7 @@ function zsr_ajax_review_details()
         }
         return;
     }
-    $post = zsr_get_review_post((int) $post_id, $user_id, true);
+    $post = zsr_get_review_post((int) $post_id, $user_id, false);
     if (!$post) {
         if (function_exists('wp_send_json_error')) {
             wp_send_json_error(array('msg' => zsr_review_details_label('稿件不存在、已处理或您没有查看权限')), 403);

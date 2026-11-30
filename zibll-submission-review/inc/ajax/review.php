@@ -364,7 +364,3 @@ function zsr_ajax_review()
     }
     zsr_ajax_response(true, $message, $response);
 }
-
-if (function_exists('add_action')) {
-    add_action('wp_ajax_zsr_review', 'zsr_ajax_review');
-}

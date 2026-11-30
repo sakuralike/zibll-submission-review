@@ -1040,3 +1040,877 @@ msgstr ""
 
 msgid "正在读取完整文章属性…"
 msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "；"
+msgstr ""
+
+#: inc/frontend/page-router.php
+#, php-format
+msgid "%s 未保存内容仍保留在当前页面。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+#, php-format
+msgid "%s通知未发送，操作已保存，请勿重复提交"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "安全校验失败，请刷新页面。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "保存失败，已取消本次修改，请重试。"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "保存修改"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "保存修改与状态操作必须分别提交。"
+msgstr ""
+
+#: templates/parts/view-editor.php
+#, php-format
+msgid "编辑文章 #%d"
+msgstr ""
+
+#: inc/frontend/preview.php
+msgid "编辑预览：尚未更新线上文章"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "不支持此媒体操作。"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "操作记录"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "操作未完成，请检查连接后重试。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "操作已完成。"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "从媒体库插入"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "打开预览"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "当前窗口"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "当前状态或自审设置不允许此操作。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "定时发布"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "定时发布时间（站点时区）"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "读取媒体中…"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "读取原分类失败，未修改此文章。"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "发布与状态管理"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "返回文章列表"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "分类、标签或专题名称无效。"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "分类条目不存在。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "分类条目已保存。"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "分类信息保存失败。"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "付费可见资源需要启用文章付费模式。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "附件"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "附件已上传，保存文章后生效。"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "关联老婆"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "还原为草稿"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "恢复此版本"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "恢复此版本的内容和设置？当前发布状态保持不变。"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "恢复内容与文章设置，保持当前发布状态。"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "加载更多"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "历史版本与自动保存"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "立即发布"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "没有该文章的媒体操作权限。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "没有更多媒体。"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "没有文章管理权限。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "没有需要保存的修改。"
+msgstr ""
+
+#: inc/domain/notification-service.php
+#, php-format
+msgid "您的文章已下架并转为待审核：[%s]"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "您没有编辑此文章的权限。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "您没有管理此文章的权限。"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "批量编辑包含不支持的字段。"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "批量分类格式无效。"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "批量文章编号无效或重复。"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "前台资源下载"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "请勾选当前页的文章并选择批量操作，最多 50 篇。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "请求参数格式无效。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+#, php-format
+msgid "请输入%s名称"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "请通过发布或定时发布操作修改发布状态与计划时间。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "请先保存或撤销编辑内容，再执行状态操作。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "请先勾选文章。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "请先选择一个条目。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "请选择"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "请选择要修改的字段。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "请选择至少一分钟后的有效发布时间。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+#, php-format
+msgid "确定对 %1$d 篇文章执行“%2$s”？"
+msgstr ""
+
+#: inc/frontend/page-router.php
+#, php-format
+msgid "确定执行“%s”？"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "删除此项"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "上传图片或附件"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "上级分类不存在。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "上移"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "设为私密"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "审核或操作理由"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "输入名称搜索"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "搜索"
+msgstr ""
+
+#: inc/frontend/page-router.php
+#, php-format
+msgid "搜索%s"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "搜索媒体"
+msgstr ""
+
+#: inc/frontend/page-router.php
+#, php-format
+msgid "添加%s"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "通过审核"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "未开启自审时，不能转让自己的未发布文章，请由其他审核人修改作者。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "未完成"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "文章版本无效，请刷新后重试。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "文章保存失败，修改未生效。"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "文章不存在或没有访问权限。"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "文章格式保存失败。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "文章属性保存失败，已取消修改。"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "文章属性保存失败。"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "文章数据格式或大小无效。"
+msgstr ""
+
+#: inc/ajax/manager.php
+msgid "文章数据格式无效。"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "文章信息"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "文章修订保存失败。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "文章已保存，发布后同步失败，请联系管理员检查。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "文章已保存，访问密码同步失败，请联系管理员检查。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "文章已保存，关联插件同步失败，请勿重复提交。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "文章已被修改，请刷新后核对最新内容。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "文章已读取。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "文章正在被其他请求处理，请稍后重试。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "文章正在被其他用户编辑，请稍后重试。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "无法恢复此文章版本。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "无法开始文章保存，请稍后重试。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "无法开始自动保存，请稍后重试。"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "无效的文章操作。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "下架为待审核"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "新窗口"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "新增"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "选择媒体"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "移入回收站"
+msgstr ""
+
+#: inc/frontend/page-router.php
+#, php-format
+msgid "已完成 %1$d 篇，未完成 %2$d 篇。刷新列表可查看最新计数。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+#, php-format
+msgid "已找到 %d 个匹配项，请在下拉列表中选择。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+#, php-format
+msgid "已自动保存编辑快照 %s，尚未更新文章"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "有未保存的修改"
+msgstr ""
+
+#: inc/frontend/preview.php
+msgid "预览不存在、已过期或没有访问权限。"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "预览未保存内容"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "站点未启用回收站，已取消删除操作。"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "长颈鹿文章设置"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "正在保存…"
+msgstr ""
+
+#: templates/parts/view-editor.php
+msgid "正在读取文章…"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "正在上传附件…"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "正在逐篇处理…"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "置顶设置保存失败。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "重命名选中项"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "主题付费字段未加载，无法编辑此分组。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "转为草稿"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "字段不允许修改。"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "字段值无效。"
+msgstr ""
+
+#: inc/frontend/page-router.php
+msgid "自动保存"
+msgstr ""
+
+#: inc/domain/post-manager.php
+msgid "自动保存失败，请重试。"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "子比文章设置"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "标题、内容或 #文章ID"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "不修改"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "操作理由"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "操作理由（驳回时必填）"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "查看与还原"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "多个 ID 用逗号分隔"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+#, php-format
+msgid "共 %d 篇文章"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "管理文章"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "降序"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "没有符合条件的文章。"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "排序"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "批量操作"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "批量修改字段，留空表示不修改"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "全部分类"
+msgstr ""
+
+#: templates/zsr-submissions.php
+msgid "全部文章"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "全部专题"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "筛选"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "升序"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "顺序"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "搜索文章"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "文章分页"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "文章状态"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "选择当前页"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+#, php-format
+msgid "选择文章 %d"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "应用到选中文章"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "月份"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "专题"
+msgstr ""
+
+#: templates/parts/view-manager-list.php
+msgid "作者 ID"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "发布时间"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "新文章密码（留空不修改）"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "清除文章密码"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "已设置密码"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "特色图片"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "限制正文高度"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "资源"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "资源链接"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "提取码"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "解压码"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "可见权限"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "资源标识"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "关联角色"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "购买后自动认证"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "认证名称"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "认证描述"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "文章属性列表"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "属性文字"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "文章属性"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "前缀样式"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "标题前缀文字"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "前缀字号单位"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "前缀字号"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "渐变速度"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "上下间距"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "左右间距"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "边框宽度"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "边框圆角"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "文字阴影浓度"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "扫光浓度"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "上移距离"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "渐变起始色"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "渐变结束色"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "渐变中间色"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "边框颜色"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "三色渐变"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "动态渐变"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "显示前缀边框"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "字体包"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "字体文件地址"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "字体名称"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "字体格式"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "字体预览文字"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "字体大小"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "字体颜色"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "显示字体预览"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "字体属性"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "名称"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "值"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "图标"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "启用文章水印"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "文章水印颜色"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "缩略图标签 1"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "缩略图标签颜色 1"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "缩略图标签 2"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "缩略图标签颜色 2"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "缩略图标签 3"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "缩略图标签颜色 3"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "缩略图标签 4"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "缩略图标签颜色 4"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "缩略图标签 5"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "缩略图标签颜色 5"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "缩略图标签 6"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "缩略图标签颜色 6"
+msgstr ""
+
+#: inc/domain/editor-fields.php
+msgid "启用文章密码访问限制"
+msgstr ""

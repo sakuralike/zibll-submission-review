@@ -149,10 +149,11 @@ function ss_denied($action, $changes, $reason, $missing_nonce = false)
     ss_assert(!$ss_runtime['native_calls'] && $ss_runtime['writes'] === 0, $reason . ' cannot write or delegate');
 }
 
-foreach (array('submit', 'edit') as $view) {
+foreach (array('submit', 'new', 'my') as $view) {
     ss_assert(!in_array($view, zsr_allowed_views(), true), $view . ' is not an available frontend view');
     ss_assert(zsr_normalize_view($view) === 'review', $view . ' cannot select the removed form');
 }
+ss_assert(in_array('edit', zsr_allowed_views(), true) && zsr_normalize_view('edit') === 'edit', 'existing article editor has an allowlisted view');
 ss_assert(!file_exists(dirname(__DIR__) . '/templates/parts/view-submit.php'), 'the plugin submission form is removed');
 foreach (array('zsr_submit', 'zsr_update', 'zsr_draft') as $action) {
     ss_assert(!isset($ss_runtime['hooks']['wp_ajax_' . $action]), $action . ' has no authenticated AJAX endpoint');

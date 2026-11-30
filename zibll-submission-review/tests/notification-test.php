@@ -21,6 +21,7 @@ $notify_receive = true;
 $notify_slash_calls = 0;
 $notify_assertions = 0;
 $notify_current_user = 12;
+$notify_reviewer_ids = array();
 
 function get_option($key, $default = false)
 {
@@ -45,6 +46,8 @@ function esc_attr($value) { return esc_html($value); }
 function esc_url($value) { return esc_html($value); }
 function zsr_page_url() { return 'https://example.test/submissions'; }
 function get_permalink($id) { return 'https://example.test/article/' . (is_object($id) ? $id->ID : $id); }
+function zsr_can_review($user_id = 0) { return in_array((int)$user_id, $GLOBALS['notify_reviewer_ids'], true); }
+function zib_get_user_home_url($user_id, $args = array()) { return add_query_arg($args, 'https://example.test/author/' . (int)$user_id); }
 
 function add_query_arg($key, $value = null, $url = null)
 {
@@ -125,7 +128,7 @@ function notify_reset($overrides = array())
 {
     global $notify_options, $notify_users, $notify_messages, $notify_mails, $notify_logs;
     global $notify_message_result, $notify_mail_result, $notify_receive, $notify_slash_calls;
-    global $notify_current_user;
+    global $notify_current_user, $notify_reviewer_ids;
     $notify_options = array_replace(array(
         'zsr_notify_author' => true,
         'zsr_notify_channel' => array('msg', 'email'),
@@ -144,6 +147,7 @@ function notify_reset($overrides = array())
     $notify_receive = true;
     $notify_slash_calls = 0;
     $notify_current_user = 12;
+    $notify_reviewer_ids = array();
 }
 
 function notify_post($status = 'publish')
@@ -244,11 +248,21 @@ foreach (array('approve' => 'publish', 'reject' => 'pending', 'return' => 'draft
     if ($status === 'publish') {
         notify_assert(strpos($message, 'https://example.test/article/101') !== false, 'published notification links to permalink');
     } else {
-        notify_assert(strpos($message, 'https://example.test/submissions') !== false, 'nonpublic notification links to plugin page');
+        notify_assert(strpos($message, 'https://example.test/author/99?tab=post') !== false && strpos($message, 'post_status=' . $status) !== false, 'nonpublic author notification links to theme profile with the article status');
+        notify_assert(strpos($message, 'https://example.test/submissions') === false, 'ordinary author notification avoids reviewer-only page');
         notify_assert(strpos($message, 'https://example.test/article/101') === false, 'nonpublic notification avoids inaccessible permalink');
     }
     notify_safe_logs();
 }
+
+notify_reset();
+$notify_reviewer_ids=array(12);
+$notice=zsr_review_notification_content(notify_post('pending'),notify_transition('reject','pending'),false);
+notify_assert(strpos($notice['content'],'https://example.test/submissions')===false,'actor review permission does not grant author access to the editor');
+$notify_reviewer_ids=array(99);
+$notice=zsr_review_notification_content(notify_post('pending'),notify_transition('reject','pending'),false);
+notify_assert(strpos($notice['content'],'https://example.test/submissions?view=edit')!==false && strpos($notice['content'],'post_id=101')!==false,'reviewer author notification links to the existing article editor');
+notify_assert(strpos($notice['content'],'https://example.test/author/99')===false,'reviewer author notification uses only the accessible editor target');
 
 notify_reset();
 $result = zsr_notify_review_author(notify_post('pending'), notify_transition('approve', 'pending'), 12);
@@ -340,7 +354,8 @@ foreach (array($notify_messages[0]['content'], $notify_mails[0]['message']) as $
     notify_assert(strpos($rendered, 'BODY_PRIVATE_SENTINEL') === false, 'disabled summary omits article content');
     notify_assert(strpos($rendered, 'REASON_PRIVATE_SENTINEL') !== false, 'disabled summary preserves review opinion');
     notify_assert(strpos($rendered, '稿件标题') !== false, 'disabled summary preserves article title');
-    notify_assert(strpos($rendered, 'https://example.test/submissions') !== false, 'disabled summary preserves author link');
+    notify_assert(strpos($rendered, 'https://example.test/author/99?tab=post') !== false && strpos($rendered, 'post_status=pending') !== false, 'disabled summary preserves accessible theme author link');
+    notify_assert(strpos($rendered, 'https://example.test/submissions') === false, 'disabled summary does not expose reviewer-only editor link');
 }
 notify_safe_logs();
 
