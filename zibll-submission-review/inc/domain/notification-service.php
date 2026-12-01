@@ -44,7 +44,7 @@ function zsr_review_notification_content($post, $transition, $include_content)
     if ($url) {
         $content .= '<p><a href="' . esc_url($url) . '">' . esc_html__('查看稿件', 'zib-sub-review') . '</a></p>';
     }
-    return array('title' => $title, 'content' => $content);
+    return array('title' => $title, 'content' => $content, 'post_id' => (int) $post->ID);
 }
 
 function zsr_send_review_message($author, $notification)
@@ -63,7 +63,10 @@ function zsr_send_review_message($author, $notification)
         'title'        => esc_html($notification['title']),
         'content'      => $notification['content'],
         'meta'         => '',
-        'other'        => '',
+        'other'        => array(
+            'kind' => 'submission_review',
+            'post_id' => (int) $notification['post_id'],
+        ),
     )));
     return is_array($result) && $result
         ? array('status' => 'sent', 'code' => 'message_saved')

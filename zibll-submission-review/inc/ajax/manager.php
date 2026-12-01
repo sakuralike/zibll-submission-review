@@ -55,66 +55,89 @@ function zsr_manager_editor_response($post)
     );
 }
 
+function zsr_manage_bulk($payload, $user_id = 0)
+{
+    $user_id = (int) ($user_id ?: get_current_user_id());
+    if ($user_id < 1 || $user_id !== (int) get_current_user_id() || !zsr_can_review($user_id)) {
+        return new WP_Error('zsr_forbidden', __('没有文章管理权限。', 'zib-sub-review'), array('status' => 403));
+    }
+    if (!is_array($payload)) {
+        return new WP_Error('zsr_bulk', __('文章数据格式无效。', 'zib-sub-review'));
+    }
+    $items = $payload['items'] ?? array();
+    $method = $payload['method'] ?? '';
+    if (!is_array($items) || !$items || count($items) > 50
+        || !is_string($method) || !in_array($method, array('approve', 'reject', 'return', 'unpublish', 'trash', 'restore', 'save'), true)) {
+        return new WP_Error('zsr_bulk', __('请勾选当前页的文章并选择批量操作，最多 50 篇。', 'zib-sub-review'));
+    }
+    $patch = $payload['patch'] ?? array();
+    if (!is_array($patch) || array_diff(array_keys($patch), array('core', 'taxonomies'))
+        || (isset($patch['taxonomies']) && !is_array($patch['taxonomies']))
+        || (isset($patch['core']) && (!is_array($patch['core'])
+        || array_diff(array_keys($patch['core']), array('post_author', 'comment_status', 'ping_status', 'sticky'))))) {
+        return new WP_Error('zsr_bulk_fields', __('批量编辑包含不支持的字段。', 'zib-sub-review'));
+    }
+    foreach ((array) ($patch['taxonomies'] ?? array()) as $taxonomy => $terms) {
+        $object = get_taxonomy($taxonomy);
+        if (!is_array($terms) || !$object || !$object->show_ui || !in_array('post', $object->object_type, true)) {
+            return new WP_Error('zsr_bulk_terms', __('批量分类格式无效。', 'zib-sub-review'));
+        }
+        foreach ($terms as $term) {
+            if (!zsr_manager_positive_id($term) || !term_exists((int) $term, $taxonomy)) {
+                return new WP_Error('zsr_bulk_terms', __('批量分类格式无效。', 'zib-sub-review'));
+            }
+        }
+    }
+    $seen = array();
+    foreach ($items as $item) {
+        $id = is_array($item) ? zsr_manager_positive_id($item['id'] ?? null) : 0;
+        if (!$id || isset($seen[$id])) {
+            return new WP_Error('zsr_bulk_id', __('批量文章编号无效或重复。', 'zib-sub-review'));
+        }
+        $seen[$id] = true;
+    }
+
+    $message = $payload['message'] ?? '';
+    if (!is_string($message)) {
+        return new WP_Error('zsr_bulk', __('审核意见格式不正确。', 'zib-sub-review'));
+    }
+    $results = array();
+    foreach ($items as $item) {
+        $id = (int) $item['id'];
+        $item_patch = $patch;
+        if ($method === 'save' && !empty($patch['taxonomies']) && zsr_get_managed_post($id, $user_id)) {
+            foreach ($patch['taxonomies'] as $taxonomy => $terms) {
+                $existing = wp_get_object_terms($id, $taxonomy, array('fields' => 'ids'));
+                if (is_wp_error($existing)) {
+                    $results[] = array('post_id' => $id, 'ok' => false, 'code' => 'zsr_bulk_terms', 'message' => __('读取原分类失败，未修改此文章。', 'zib-sub-review'));
+                    continue 2;
+                }
+                $item_patch['taxonomies'][$taxonomy] = array_values(array_unique(array_merge($existing, $terms)));
+            }
+        }
+        $arguments = array('message' => $message);
+        if ($method === 'save') {
+            $arguments['patch'] = $item_patch;
+        }
+        $result = zsr_manage_execute($id, $method, $arguments, $item['version'] ?? '', $user_id);
+        $results[] = is_wp_error($result)
+            ? array('post_id' => $id, 'ok' => false, 'code' => $result->get_error_code(), 'message' => $result->get_error_message())
+            : array_merge($result, array('ok' => true));
+    }
+    return array('results' => $results);
+}
+
 function zsr_ajax_article_manager()
 {
     zsr_manager_gate();
     $payload = zsr_manager_input();
     $operation = isset($_POST['operation']) && is_string($_POST['operation']) ? sanitize_key($_POST['operation']) : '';
     if ($operation === 'bulk') {
-        $items = $payload['items'] ?? array();
-        $method = $payload['method'] ?? '';
-        if (!is_array($items) || !$items || count($items) > 50
-            || !is_string($method) || !in_array($method, array('approve', 'reject', 'return', 'unpublish', 'trash', 'restore', 'save'), true)) {
-            zsr_manager_error(new WP_Error('zsr_bulk', __('请勾选当前页的文章并选择批量操作，最多 50 篇。', 'zib-sub-review')));
+        $result = zsr_manage_bulk($payload, get_current_user_id());
+        if (is_wp_error($result)) {
+            zsr_manager_error($result);
         }
-        $patch = $payload['patch'] ?? array();
-        if (!is_array($patch) || array_diff(array_keys($patch), array('core', 'taxonomies'))
-            || (isset($patch['taxonomies']) && !is_array($patch['taxonomies']))
-            || (isset($patch['core']) && (!is_array($patch['core'])
-            || array_diff(array_keys($patch['core']), array('post_author', 'comment_status', 'ping_status', 'sticky'))))) {
-            zsr_manager_error(new WP_Error('zsr_bulk_fields', __('批量编辑包含不支持的字段。', 'zib-sub-review')));
-        }
-        foreach ((array) ($patch['taxonomies'] ?? array()) as $taxonomy => $terms) {
-            $object = get_taxonomy($taxonomy);
-            if (!is_array($terms) || !$object || !$object->show_ui || !in_array('post', $object->object_type, true)) {
-                zsr_manager_error(new WP_Error('zsr_bulk_terms', __('批量分类格式无效。', 'zib-sub-review')));
-            }
-            foreach ($terms as $term) {
-                if (!zsr_manager_positive_id($term) || !term_exists((int) $term, $taxonomy)) {
-                    zsr_manager_error(new WP_Error('zsr_bulk_terms', __('批量分类格式无效。', 'zib-sub-review')));
-                }
-            }
-        }
-        $results = array();
-        $seen = array();
-        foreach ($items as $item) {
-            $id = is_array($item) ? zsr_manager_positive_id($item['id'] ?? null) : 0;
-            if (!$id || isset($seen[$id])) {
-                zsr_manager_error(new WP_Error('zsr_bulk_id', __('批量文章编号无效或重复。', 'zib-sub-review')));
-            }
-            $seen[$id] = true;
-        }
-        foreach ($items as $item) {
-            $id = (int) $item['id'];
-            $item_patch = $patch;
-            if (!empty($patch['taxonomies']) && is_array($patch['taxonomies'])) {
-                foreach ($patch['taxonomies'] as $taxonomy => $terms) {
-                    $existing = wp_get_object_terms($id, $taxonomy, array('fields' => 'ids'));
-                    if (is_wp_error($existing)) {
-                        $results[] = array('post_id' => $id, 'ok' => false, 'code' => 'zsr_bulk_terms', 'message' => __('读取原分类失败，未修改此文章。', 'zib-sub-review'));
-                        continue 2;
-                    }
-                    $item_patch['taxonomies'][$taxonomy] = array_values(array_unique(array_merge($existing, $terms)));
-                }
-            }
-            $arguments = array('message' => $payload['message'] ?? '');
-            if ($method === 'save') { $arguments['patch'] = $item_patch; }
-            $result = zsr_manage_execute($id, $method, $arguments, $item['version'] ?? '');
-            $results[] = is_wp_error($result)
-                ? array('post_id' => $id, 'ok' => false, 'code' => $result->get_error_code(), 'message' => $result->get_error_message())
-                : array_merge($result, array('ok' => true));
-        }
-        wp_send_json_success(array('results' => $results));
+        wp_send_json_success($result);
     }
     $id = zsr_manager_positive_id($_POST['post_id'] ?? null);
     $post = $id ? zsr_get_managed_post($id) : false;

@@ -234,6 +234,7 @@ foreach (array('approve' => 'publish', 'reject' => 'pending', 'return' => 'draft
     notify_result($result, 'email', 'accepted');
     notify_assert(count($notify_messages) === 1 && count($notify_mails) === 1, $method . ' sends each channel once');
     notify_assert((int) $notify_messages[0]['receive_user'] === 99 && $notify_messages[0]['type'] === 'posts', 'message addresses author and posts category');
+    notify_assert($notify_messages[0]['other'] === array('kind' => 'submission_review', 'post_id' => 101), 'message identifies the reviewed post');
     notify_assert($notify_mails[0]['to'] === 'author-private@example.test', 'email addresses author');
     notify_assert(stripos(implode('\n', (array) $notify_mails[0]['headers']), 'Content-Type: text/html') !== false, 'email uses explicit HTML headers');
     notify_assert($_REQUEST === $request_before, 'notification does not mutate request');
